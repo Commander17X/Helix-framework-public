@@ -1,0 +1,37 @@
+# Helix-Core Server Configuration Example
+# Copy this to your server's server.cfg file
+
+# Basic server settings
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
+
+# Server info
+sv_hostname "Helix-Core Test Server"
+sv_maxclients 32
+sv_licenseKey "your_license_key_here"
+
+# Resources
+ensure mapmanager
+ensure chat
+ensure spawnmanager
+ensure sessionmanager
+ensure basic-gamemode
+
+# Helix-Core Framework (main resource)
+ensure [helix]
+
+# Database configuration (if using MySQL)
+set mysql_connection_string "mysql://user:password@localhost/database"
+
+# Optional: TX-Admin
+# ensure txAdmin
+
+# Optional: MySQL resource
+# ensure oxmysql
+
+# Voice chat
+ensure pma-voice
+
+# Add your other resources below
+# ensure es_extended
+# ensure your-other-resources

@@ -1,0 +1,250 @@
+# Helix-Core Production Server Configuration
+# This is a complete server.cfg for production use with Helix-Core
+
+# =============================================================================
+# BASIC SERVER SETTINGS
+# =============================================================================
+
+# Server information
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
+
+# Server details
+sv_hostname "[HELIX] Your Server Name - Helix-Core Framework"
+sets sv_projectName "Helix-Core RP Server"
+sets sv_projectDesc "A complete roleplay server powered by Helix-Core framework"
+sets locale "en-US"
+
+# Server capacity
+sv_maxclients 64
+sets tags "roleplay, helix, custom, jobs, vehicles, housing"
+
+# License key (REQUIRED)
+# sv_licenseKey "your_license_key_here"
+
+# =============================================================================
+# DATABASE CONFIGURATION
+# =============================================================================
+
+# MySQL Connection String (required for full functionality)
+set mysql_connection_string "mysql://user:password@localhost/helix_core?charset=utf8mb4"
+
+# =============================================================================
+# REQUIRED RESOURCES
+# =============================================================================
+
+# Helix-Core Framework (MUST be loaded first)
+ensure [helix]
+
+# Database resource
+ensure oxmysql
+
+# Voice chat
+ensure pma-voice
+
+# TX-Admin (optional but recommended)
+ensure txAdmin
+
+# =============================================================================
+# GAMEMODE & GAME SETTINGS
+# =============================================================================
+
+# Default game mode
+ensure basic-gamemode
+
+# Map manager
+ensure mapmanager
+
+# Spawn manager
+ensure spawnmanager
+
+# Session manager
+ensure sessionmanager
+
+# Base events
+ensure baseevents
+
+# Chat system
+ensure chat
+
+# =============================================================================
+# HELIX-CORE MODULES (Auto-loaded)
+# =============================================================================
+
+# All Helix-Core modules are loaded automatically:
+# - Player management & identity
+# - Inventory & items system
+# - Jobs & economy
+# - Banking system
+# - Shops & stores
+# - Vehicles & garages
+# - Housing & properties
+# - Staff system & administration
+# - Webstore integration
+# - Web panel & CLI tools
+# - Anti-cheat & security
+# - Logging & monitoring
+
+# =============================================================================
+# OPTIONAL RESOURCES (Uncomment to enable)
+# =============================================================================
+
+# Voice chat settings
+# ensure saltychat  # Alternative voice chat
+# ensure mumble-voip  # Another voice option
+
+# Additional admin tools
+# ensure EasyAdmin  # Alternative admin panel
+# ensure vMenu  # Developer/debug menu
+
+# Custom scripts (add your own)
+# ensure your-custom-resource
+# ensure another-custom-script
+
+# =============================================================================
+# CONVAR SETTINGS
+# =============================================================================
+
+# Performance settings
+set onesync_enabled 1
+set onesync_population true
+set onesync_distanceCullVehicles true
+
+# Game settings
+set sv_enforceGameBuild 2944
+set sv_enforceGameBuild 2802  # Alternative for older clients
+
+# Anti-cheat settings
+set sv_scriptHookAllowed 0
+set sv_cheatProtection 1
+
+# Network settings
+set sv_timeout 300
+set sv_requestParachute 1
+set sv_requestBail 1
+
+# =============================================================================
+# HELIX-CORE SPECIFIC SETTINGS
+# =============================================================================
+
+# Framework configuration
+set helix_debug false
+set helix_auto_update true
+set helix_web_panel_enabled true
+set helix_web_panel_port 30121
+
+# Staff system
+set helix_staff_duty_required true
+set helix_staff_logs_enabled true
+
+# Economy settings
+set helix_starting_money 500
+set helix_starting_bank 1000
+set helix_paycheck_interval 60
+
+# Webstore settings
+set helix_webstore_enabled true
+set helix_webstore_tebex_secret "your_tebex_secret_here"
+
+# =============================================================================
+# RESOURCE STARTUP ORDER
+# =============================================================================
+
+# Ensure Helix-Core loads first
+start [helix]
+
+# Then load essential resources
+start oxmysql
+start pma-voice
+
+# Load game resources
+start mapmanager
+start chat
+start spawnmanager
+start sessionmanager
+start baseevents
+start basic-gamemode
+
+# =============================================================================
+# ADMIN PERMISSIONS
+# =============================================================================
+
+# TX-Admin permissions (if using TX-Admin)
+# These are automatically handled by Helix-Core staff system
+
+# Example: Grant permissions to specific identifiers
+# add_ace identifier.steam:110000112345678 "helix.staff" allow
+# add_ace identifier.steam:110000112345678 "helix.admin" allow
+
+# =============================================================================
+# CUSTOM ACE PERMISSIONS
+# =============================================================================
+
+# Helix-Core permissions
+add_ace builtin.everyone "helix.player" allow
+add_ace builtin.everyone "helix.inventory" allow
+add_ace builtin.everyone "helix.shop" allow
+
+# Staff permissions (automatically managed by staff system)
+# add_ace group.staff "helix.staff" allow
+# add_ace group.admin "helix.admin" allow
+# add_ace group.superadmin "helix.superadmin" allow
+
+# =============================================================================
+# SERVER POLICIES & RULES
+# =============================================================================
+
+# Steam requirement
+set steam_webApiKey "your_steam_web_api_key"
+sets sv_authMaxVariance 1
+sets sv_authMinTrust 5
+
+# Script optimization
+set sv_globalCooldown 0
+set sv_scriptEventThreadWarning 500
+
+# =============================================================================
+# MONITORING & LOGGING
+# =============================================================================
+
+# Discord webhook for server logs
+sets discord_webhook "https://discord.com/api/webhooks/your/webhook/here"
+
+# Server stats collection
+set helix_server_stats_enabled true
+set helix_server_stats_interval 300
+
+# =============================================================================
+# CUSTOM COMMANDS
+# =============================================================================
+
+# Register custom commands through Helix-Core API
+# These are handled by the framework modules
+
+# =============================================================================
+# FINAL NOTES
+# =============================================================================
+
+# This configuration provides:
+# ✅ Complete Helix-Core framework integration
+# ✅ Database connectivity for persistent data
+# ✅ Staff management system
+# ✅ Webstore integration
+# ✅ Anti-cheat protection
+# ✅ Performance optimization
+# ✅ Admin tools and monitoring
+
+# Before starting:
+# 1. Set your license key
+# 2. Configure MySQL connection
+# 3. Set up Discord webhooks (optional)
+# 4. Configure admin permissions
+# 5. Test the server in development first
+
+# For support and documentation:
+# 📖 Developer Guide: DEVELOPER_GUIDE.md
+# 🛠️ CLI Tools: helix help
+# 🌐 Web Panel: http://localhost:30121 (if enabled)
+# 📊 Installation: INSTALL_CHECKLIST.md
+
+# Happy server hosting with Helix-Core! 🚀
